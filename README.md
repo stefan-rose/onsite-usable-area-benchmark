@@ -89,7 +89,7 @@ All pipeline scripts load their input paths from a single `config.toml` at the r
 - **NLCD class-area extraction** is performed in Google Earth Engine (see script 04 header). The GEE reduceRegions call uses fractional-coverage cell assignment; results are deterministic for a fixed asset ID.
 - **Random seeds** — no stochastic components in the pipeline; all operations are deterministic given fixed inputs.
 - **Spatial projection** — all spatial operations occur in EPSG:5070 (NAD83 / CONUS Albers Equal Area).
-- **Wall-clock cost.** A full pipeline rebuild on a workstation with 32 GB RAM takes approximately 6–10 hours dominated by raster zonal statistics on the 305k-parcel universe.
+- **Wall-clock cost.** On a 16 GB, 10-core laptop, the 13 reV zonal-statistics runs took about 4 hours and slope flagging about 2.5 hours. With untimed steps (NWI flagging, downloads, Earth Engine NLCD extraction), a full rebuild takes at least 7 hours.
 
 ## Citation
 
