@@ -80,10 +80,10 @@ This document lists every pipeline script in run order, its inputs, and its outp
 
 ### `13_build_manuscript_figure_data.py`
 - **Purpose.** Builds the source data for the headline-totals and size-bin figures (Figures 2 and 3) on the 90 m wind grid.
-- **Inputs.** `outputs/wind_turbine_bins.csv` and `outputs/wind_turbine_totals.csv` from script `12`; the published size-bin figure CSV (2026-07-31), passed as the first argument, whose solar and NLCD rows are carried through unchanged.
+- **Inputs.** `outputs/wind_turbine_bins.csv` and `outputs/wind_turbine_totals.csv` from script `12`; `data/figure_inputs/fig_bins_2026-07-31.csv`, the published size-bin figure CSV, whose solar and NLCD rows are carried through unchanged (origin and check in [`data/figure_inputs/README.md`](../data/figure_inputs/README.md)). Another path can be passed as the first argument.
 - **Outputs.** `outputs/fig3_bins_grid90.csv` and `outputs/fig2_totals_grid90.csv`, plus tracked copies `figures/data/fig_bins.csv` and `figures/data/fig_headline_totals.csv`.
 - **Checks.** F1–F4 (see the script header); exits non-zero on failure.
-- **Run.** `pixi run fig-data <published_bins.csv>`.
+- **Run.** `pixi run fig-data`.
 
 ### `14_build_zenodo_release.py`
 - **Purpose.** Builds the Zenodo dataset release ([doi:10.5281/zenodo.24354306](https://doi.org/10.5281/zenodo.24354306)): one row per parcel keyed to M-FIND v1.1 `obs_id`, with the LightBox parcel ID removed, plus size-bin and state summaries.
@@ -126,6 +126,7 @@ These scripts download and flag ancillary datasets that feed script 10.
 - `ag_inversion_rev_zero_share_2026-10-26.py`: for parcels where NLCD wind usable area exceeds NLCD solar, reports the share with zero reV wind usable area by turbine and scenario. Console output only.
 - `limited_gt_reference_2026-10-26.py`: counts parcels where reV wind Limited usable area exceeds Reference, by turbine configuration. Console output only.
 - `rev_wind_gt_solar_parcels_2026-10-26.py`: counts parcels where reV wind usable area exceeds reV solar, by scenario and turbine, and their overlap with the NLCD wind > solar set. Console output only.
+- `sua_type_check_2026-11-20.py`: breaks the FAA Special Use Airspace flag down by airspace type and reports the 5-layer NLCD wind total if only restricted and prohibited areas were excluded (1.309 to about 1.56 million acres; Methods, Special Use Airspace layer). Reads the Zenodo release data CSV and licensed parcel geometries. Console output only.
 
 ## Expected wall-clock cost
 

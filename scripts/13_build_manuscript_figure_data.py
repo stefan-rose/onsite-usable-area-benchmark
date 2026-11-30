@@ -3,8 +3,10 @@
 Inputs
   outputs/wind_turbine_bins.csv     (script 12)  reV wind by turbine/scenario/bin
   outputs/wind_turbine_totals.csv   (script 12)  reV wind national totals
-  PUBLISHED_FIG2 (argv[1])          published size-bin CSV (2026-07-31); solar and
-                                    NLCD rows are carried through unchanged
+  data/figure_inputs/fig_bins_2026-07-31.csv
+                                    published size-bin CSV (2026-07-31); solar and
+                                    NLCD rows are carried through unchanged. An
+                                    alternative path can be passed as argv[1]
 
 Outputs
   outputs/fig3_bins_grid90.csv      Fig 3 data: solar + NLCD unchanged; reV wind
@@ -21,7 +23,7 @@ Checks (exit non-zero on failure)
       80/77 Ref 1.241, Lim 0.435 (Table 3, rounded to 3 dp)
 
 Run
-  pixi run python -u scripts/13_build_manuscript_figure_data.py <published_fig2.csv>
+  pixi run fig-data [published_bins.csv]
 """
 from __future__ import annotations
 
@@ -33,13 +35,14 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 FIGDATA = ROOT / "figures" / "data"  # tracked; read by the figure specs
+PUBLISHED = ROOT / "data" / "figure_inputs" / "fig_bins_2026-07-31.csv"
 BINS = ["tiny", "small", "medium", "large", "xlarge"]
 G90 = "bespoke_115hh_170rd_grid90"
 GE = "ge_80hh_77rd"
 
 
 def main() -> None:
-    pub = pd.read_csv(sys.argv[1])
+    pub = pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else PUBLISHED)
     bins = pd.read_csv(OUT / "wind_turbine_bins.csv")
     tot = pd.read_csv(OUT / "wind_turbine_totals.csv")
     fails: list[str] = []

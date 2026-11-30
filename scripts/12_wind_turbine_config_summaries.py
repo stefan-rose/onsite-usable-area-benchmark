@@ -6,13 +6,13 @@ for every turbine configuration and scenario present on disk, and writes:
 
   OUTPUTS/wind_turbine_totals.csv        national totals, nonzero parcels,
                                           retained share, NLCD/reV ratios
-  OUTPUTS/wind_turbine_bins.csv          size-bin totals (Table bins / Fig 2)
+  OUTPUTS/wind_turbine_bins.csv          size-bin totals (size-bin figure, Fig 3)
   OUTPUTS/wind_turbine_intensity.csv     per-bin mean inclusion and zero share
   OUTPUTS/wind_turbine_xlarge_share.csv  xlarge share of each total
   OUTPUTS/wind_turbine_area_floor.csv    parcel-area-floor sensitivity of
                                           NLCD 5-layer vs each reV Reference
   OUTPUTS/fig_bin_distribution_with_turbines.csv
-                                          Fig 2 source CSV with turbine rows
+                                          size-bin figure CSV with turbine rows
                                           appended (published rows unchanged)
 
 Conventions match the headline run exactly: no parcel-area floor, no cap,
@@ -22,7 +22,7 @@ so the script can run before the NLR Open/Limited layers arrive.
 Checks (printed, and the script exits non-zero if any fails):
   C1  headline 115/170 totals reproduce Table 3 (4.417 / 0.794 / 0.235 M ac;
       80,850 / 6,255 / 1,176 nonzero parcels)
-  C2  headline bin totals reproduce the published Fig 2 CSV within 0.1 ac
+  C2  headline bin totals reproduce data/figure_inputs/fig_bins_2026-07-31.csv within 0.1 ac
   C3  every per-parcel file has 305,123 unique PARCEL_LIDs
   C4  per-parcel monotonicity Open >= Reference >= Limited within each turbine
       (where scenarios exist); violations are counted, not fatal
@@ -51,8 +51,8 @@ BINS = ["tiny", "small", "medium", "large", "xlarge"]
 N_UNIVERSE = 305_123
 ACRE_M2 = 4046.856
 
-# Published Fig 2 source (rows for NLCD and solar are carried through unchanged).
-FIG2_CSV = BASE / "Communications/Paper/Applied Energy/notes/fig_bin_distribution.csv"
+# Published size-bin figure CSV (Fig 3; NLCD and solar rows are carried through unchanged).
+BINS_CSV = Path(__file__).resolve().parents[1] / "data" / "figure_inputs" / "fig_bins_2026-07-31.csv"
 # NLCD 5-layer wind national total (Table 3). Turbine-agnostic; used only
 # for the NLCD / reV ratio column. Floor sensitivity of NLCD itself is
 # script 11 (R).
@@ -154,8 +154,8 @@ def main() -> None:
     xs["xlarge_share_pct"] = 100 * xs["xlarge"] / xs[BINS].sum(axis=1)
     xs.reset_index().to_csv(OUTPUTS / "wind_turbine_xlarge_share.csv", index=False)
 
-    # C2: headline bins reproduce published Fig 2 CSV
-    pub = pd.read_csv(FIG2_CSV)
+    # C2: headline bins reproduce the published size-bin CSV
+    pub = pd.read_csv(BINS_CSV)
     name = {"open": "reV Open", "reference": "reV Reference", "limited": "reV Limited"}
     for s in SCENARIOS:
         if (DEFAULT_TURBINE, s) not in data:
@@ -164,7 +164,7 @@ def main() -> None:
         theirs = pub[(pub.technology == "wind") & (pub.scenario == name[s])].set_index("size_bin")["usable_ac"]
         diff = (mine - theirs.reindex(mine.index)).abs().max()
         if not diff <= 0.1:
-            failures.append(f"C2 headline {s} bins differ from Fig 2 CSV by {diff:.2f} ac")
+            failures.append(f"C2 headline {s} bins differ from the published size-bin CSV by {diff:.2f} ac")
 
     # ── intensity (unweighted mean inclusion and zero share by bin) ─────
     irows = []
@@ -229,7 +229,7 @@ def main() -> None:
                   f"nonzero {int((ta>0).sum()):,} vs {int((tb>0).sum()):,} | "
                   f"per-parcel corr {np.corrcoef(ta, tb)[0,1]:.4f}")
 
-    # ── Fig 2 CSV with turbine rows (published rows unchanged) ──────────
+    # ── size-bin figure CSV with turbine rows (published rows unchanged) ──────────
     extra = []
     for (t, s), d in data.items():
         if t == DEFAULT_TURBINE or t.endswith("_grid90") or t not in ("ge_80hh_77rd",):

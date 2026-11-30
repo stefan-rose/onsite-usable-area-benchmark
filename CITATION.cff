@@ -4,8 +4,8 @@ title: "Onsite Usable Area Benchmark"
 abstract: >-
   Analysis pipeline and figure-generation scripts for the paper "Sizing up
   on-site industrial energy potential: a parcel-level comparison of usable-area methods."
-  Benchmarks two parcel-level usable-area estimators — the NLCD
-  land-cover-proportion method and the reV composite exclusion method — for
+  Benchmarks two parcel-level usable-area estimators, the NLCD
+  land-cover-proportion method and the reV composite exclusion method, for
   ground-mount solar and land-based wind across 305,123 U.S. manufacturing
   parcels.
 type: software
@@ -22,7 +22,7 @@ authors:
 license: BSD-3-Clause
 repository-code: "https://github.com/stefan-rose/onsite-usable-area-benchmark"
 version: 0.1.0
-date-released: 2026-09-03
+date-released: 2026-11-30
 keywords:
   - renewable energy
   - solar photovoltaics

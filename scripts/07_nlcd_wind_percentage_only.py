@@ -6,9 +6,8 @@ Applies per-class wind availability percentages to the NLCD class areas in
 the full-population CSV. This is the primary NLCD wind estimate, parallel to
 the NLCD solar method (for apples-to-apples methodology comparison).
 
-Wind availability percentages are from
-`Communications/Paper/Applied Energy/nlcd_availability_reference.md`
-(see manuscript §3 and Appendix A).
+Wind availability percentages are the wind column of the NLCD availability
+table in the manuscript (Methods, Table 1); Appendix A justifies each class.
 
 NO binary exclusions applied here — those are handled in the R companion script
 `08_nlcd_wind_binary_exclusions.R` as a sensitivity layer.
@@ -44,7 +43,7 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 M2_PER_ACRE = 4046.8564224
 SIZE_BIN_ORDER = ["tiny", "small", "medium", "large", "xlarge"]
 
-# Per-class wind availability (fraction), from nlcd_availability_reference.md
+# Per-class wind availability (fraction), from manuscript Methods, Table 1 (wind column)
 WIND_AVAIL = {
     "nlcd_11_open_water_m2":                   0.00,
     "nlcd_12_perennial_ice_snow_m2":           0.00,

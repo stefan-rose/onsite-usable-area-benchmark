@@ -24,9 +24,8 @@ Outputs
 Approach
   usable_area_nlcd_m2 = sum_c ( class_area_m2[c] * solar_availability[c] )
 
-Availability percentages come from Communications/Paper/Applied Energy/
-nlcd_availability_reference.md (same values used in 03_nlcd_usable_area.py
-and 09_national_nlcd_rates.py).
+Availability percentages are the solar column of the NLCD availability table in the manuscript (Methods, Table 1) and its
+class-by-class justification (Appendix A).
 
 Run
   cd Scripts/method_comparison
@@ -65,9 +64,8 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 DATASET_TAG = "2026_04_23"
 
 # ─── NLCD class solar availability table ─────────────────────────────────────
-# Source: Communications/Paper/Applied Energy/nlcd_availability_reference.md
-# (underlying reference: Onsite Solar PV and Wind Metrics for Industrial
-# Facilities. See manuscript §3 and Appendix A).
+# Source: manuscript Methods, Table 1 (solar column); justification in
+# Appendix A.
 
 NLCD_CLASSES = {
     "11": {"name": "open_water",                   "solar_avail": 0.00},

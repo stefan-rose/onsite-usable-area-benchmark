@@ -41,3 +41,6 @@ intermediate/**
 # Logs
 *.log
 run_log*.txt
+
+# Exploratory analyses not cited in the paper (kept locally)
+experiments/

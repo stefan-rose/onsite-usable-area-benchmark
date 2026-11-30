@@ -62,8 +62,8 @@ airport-sens     = "Rscript scripts/09_airport_buffer_sensitivity.R"
 nlcd-wind-7layer = "Rscript scripts/10_rebuild_headline_3km_and_add_slope_nwi.R"
 floor-sens       = "Rscript scripts/11_parcel_area_floor_sensitivity.R"
 wind-turbines    = "python -u scripts/12_wind_turbine_config_summaries.py"
-# Script 13 takes the published size-bin figure CSV (2026-07-31) as an argument:
-#   pixi run fig-data <published_bins.csv>
+# Script 13 reads data/figure_inputs/fig_bins_2026-07-31.csv; another path can be passed:
+#   pixi run fig-data [published_bins.csv]
 fig-data         = "python -u scripts/13_build_manuscript_figure_data.py"
 fig1-conceptual  = "python scripts/build_fig1_conceptual.py"
 # Zenodo dataset release: build (needs licensed inputs) and check (needs only the Zenodo files).

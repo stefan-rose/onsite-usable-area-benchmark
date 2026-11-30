@@ -42,6 +42,9 @@ pixi run python scripts/02_rev_solar_composite_scenarios.py
 ├── CITATION.cff                     Machine-readable citation
 ├── pixi.toml                        Python + R environment specification
 ├── config.example.toml              Template for local path configuration
+├── data/
+│   ├── exemplar_parcel/             Open OGRIP boundary of the Figure 1 exemplar parcel
+│   └── figure_inputs/               Published size-bin totals (solar and NLCD rows of Figures 2-3)
 ├── docs/
 │   ├── PIPELINE.md                  Script run order + expected outputs
 │   ├── DATA_SOURCES.md              Every input dataset with DOI/URL
@@ -49,7 +52,7 @@ pixi run python scripts/02_rev_solar_composite_scenarios.py
 │   └── FIGURE_TABLE_MAP.md          Manuscript figure/table → script mapping
 ├── figures/                         Vega-Lite specs, rendered PDFs, and figure data
 │   └── data/                        Aggregate CSVs behind the figures (committed)
-├── scripts/                         14 numbered pipeline scripts (00–13) + figure scripts
+├── scripts/                         15 numbered pipeline scripts (00–14) + Figure 1 script
 │   ├── data_download/               NWI + slope tile download & flagging helpers
 │   └── validation/                  Cross-method validation scripts
 ├── outputs/                         Aggregate CSVs (not committed; reproduced locally)

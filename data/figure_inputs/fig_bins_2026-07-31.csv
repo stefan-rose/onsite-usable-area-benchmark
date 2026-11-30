@@ -1,0 +1,56 @@
+technology,scenario,size_bin,usable_ac
+solar,reV Open,tiny,11279.8
+solar,reV Open,small,20081.2
+solar,reV Open,medium,415042.7
+solar,reV Open,large,1397615.2
+solar,reV Open,xlarge,3882574.5
+solar,reV Parcel Joined,tiny,157.2
+solar,reV Parcel Joined,small,477.5
+solar,reV Parcel Joined,medium,62819.6
+solar,reV Parcel Joined,large,725103.9
+solar,reV Parcel Joined,xlarge,3006314.8
+solar,reV Reference,tiny,224.2
+solar,reV Reference,small,661.0
+solar,reV Reference,medium,72686.9
+solar,reV Reference,large,465752.7
+solar,reV Reference,xlarge,1783510.3
+solar,reV Limited,tiny,7.2
+solar,reV Limited,small,16.8
+solar,reV Limited,medium,3650.5
+solar,reV Limited,large,109240.7
+solar,reV Limited,xlarge,871325.1
+wind,reV Open,tiny,1331.5
+wind,reV Open,small,3055.6
+wind,reV Open,medium,115041.5
+wind,reV Open,large,849257.4
+wind,reV Open,xlarge,3448597.1
+wind,reV Reference,tiny,0.8
+wind,reV Reference,small,0.0
+wind,reV Reference,medium,92.2
+wind,reV Reference,large,23154.0
+wind,reV Reference,xlarge,771098.3
+wind,reV Limited,tiny,0.2
+wind,reV Limited,small,0.0
+wind,reV Limited,medium,37.0
+wind,reV Limited,large,3376.6
+wind,reV Limited,xlarge,231268.5
+solar,NLCD,tiny,3336.3
+solar,NLCD,small,5897.8
+solar,NLCD,medium,133295.2
+solar,NLCD,large,557709.5
+solar,NLCD,xlarge,2207965.9
+wind,NLCD pct-only,tiny,1104.3
+wind,NLCD pct-only,small,2176.1
+wind,NLCD pct-only,medium,67309.7
+wind,NLCD pct-only,large,471399.6
+wind,NLCD pct-only,xlarge,2179070.3
+wind,NLCD 5-layer,tiny,0.0
+wind,NLCD 5-layer,small,0.0
+wind,NLCD 5-layer,medium,22371.7
+wind,NLCD 5-layer,large,241988.2
+wind,NLCD 5-layer,xlarge,1044988.4
+wind,NLCD 7-layer (diagnostic),tiny,0.0
+wind,NLCD 7-layer (diagnostic),small,0.0
+wind,NLCD 7-layer (diagnostic),medium,15106.9
+wind,NLCD 7-layer (diagnostic),large,63450.6
+wind,NLCD 7-layer (diagnostic),xlarge,58820.7

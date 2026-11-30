@@ -8,18 +8,18 @@ total, size-bin decomposition, and xlarge-bin emphasis.
 
 Scenarios (deciduous / evergreen / mixed):
   S1 Zero-forest           0%  /  0%  /  0%   Lopez 2012 binary exclusion; Hoffacker/CEEC 2015
-  S2 Baseline (current)   10%  /  5%  / 15%   Internal methods doc (Janke, Shorabeh, van Haaren, etc.)
+  S2 Baseline (current)   10%  /  5%  / 15%   Manuscript Table 1 values (see Appendix A)
   S3 Uniform low          10%  / 10%  / 10%   Simplified alternative
   S4 VA DEQ upper         50%  / 50%  / 50%   Virginia DEQ observed disturbance share — EMPIRICAL, NOT NORMATIVE
   S5 Doubled baseline     20%  / 10%  / 30%   Sensitivity span check
 
 Notes:
   - All non-forest class availability percentages held fixed at reference values
-    (see Communications/Paper/Applied Energy/nlcd_availability_reference.md).
+    (manuscript Methods, Table 1).
   - Classes 12 (perennial ice/snow) and 90/95 (wetlands) assumed 0% for solar.
   - S4 is an EMPIRICAL upper bound from VA observed project footprints; it
     reflects what developers built, not what is technically available. Included
-    as a sensitivity ceiling only; narrative treatment TBD.
+    as a sensitivity ceiling only (manuscript forest-sensitivity table, Section 4).
 
 Inputs:
   Scripts/method_comparison/outputs/full_run_nlcd_2026_04_23/nlcd_full_population.csv
@@ -58,7 +58,7 @@ M2_PER_ACRE = 4046.8564224
 
 # ---------------------------------------------------------------------------
 # Non-forest NLCD availability (% as fraction) — held fixed across scenarios
-# Source: Communications/Paper/Applied Energy/nlcd_availability_reference.md
+# Source: manuscript Methods, Table 1 (solar column)
 # ---------------------------------------------------------------------------
 NON_FOREST_AVAIL = {
     "nlcd_11_open_water_m2":                   0.00,

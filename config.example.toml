@@ -6,11 +6,9 @@
 # each dataset. `config.toml` is gitignored so your local paths never enter
 # version control.
 #
-# CURRENT STATUS (2026-09-03): the pipeline scripts still contain hard-coded
-# BASE = Path(...) declarations at the top of each file. Editing those
-# directly is currently required in addition to setting values here. A
-# future refactor will route all path resolution through this file via a
-# `scripts/_config.py` helper.
+# All pipeline scripts read these values through scripts/_config.py (Python)
+# and scripts/_config.R (R). The helpers merge config.toml over this file;
+# the IEDO_BASE environment variable overrides paths.base.
 #
 # TOML has no native variable interpolation. Values below marked
 # "relative to paths.base" must be joined with paths.base by the consuming
@@ -97,8 +95,6 @@ limited   = "Data/reV Exclusions/Wind/lbw_limited_115hh_170rd.tif"
 # Public copies of all eight 90 m wind rasters: OEDI submission 11697
 # (https://data.openei.org/submissions/11697), named lbw_<scenario>_exclusions*.tif.
 # They are pixel-identical to the files below; see docs/DATA_SOURCES.md.
-# TODO (on NLR delivery): replace the limited placeholder filenames below
-# with the delivered names and record their md5 in the run log.
 [inputs.rev_wind_turbines.ge_80hh_77rd]
 hub_height_m     = 80
 rotor_diameter_m = 77
