@@ -11,7 +11,7 @@ resolve local relative URLs. --inline-spec also writes that self-contained spec.
 
 Tested with vl-convert-python 1.9.0, e.g.:
     uv run --with vl-convert-python python scripts/render_vegalite.py \
-        figures/fig_bins.vl.json figures/fig_bins.pdf
+        figures/fig3_bins.vl.json figures/fig3_bins.pdf
 """
 import csv
 import json

@@ -81,7 +81,7 @@ This document lists every pipeline script in run order, its inputs, and its outp
 ### `13_build_manuscript_figure_data.py`
 - **Purpose.** Builds the source data for the headline-totals and size-bin figures (Figures 2 and 3) on the 90 m wind grid.
 - **Inputs.** `outputs/wind_turbine_bins.csv` and `outputs/wind_turbine_totals.csv` from script `12`; the published size-bin figure CSV (2026-07-31), passed as the first argument, whose solar and NLCD rows are carried through unchanged.
-- **Outputs.** `outputs/fig2_bins_grid90.csv` and `outputs/fig1_totals_grid90.csv`, plus tracked copies `figures/data/fig_bins.csv` and `figures/data/fig_headline_totals.csv`. (The `fig1`/`fig2` prefixes in the `outputs/` names predate the current figure order.)
+- **Outputs.** `outputs/fig3_bins_grid90.csv` and `outputs/fig2_totals_grid90.csv`, plus tracked copies `figures/data/fig_bins.csv` and `figures/data/fig_headline_totals.csv`.
 - **Checks.** F1–F4 (see the script header); exits non-zero on failure.
 - **Run.** `pixi run fig-data <published_bins.csv>`.
 
@@ -98,11 +98,11 @@ This document lists every pipeline script in run order, its inputs, and its outp
 - **Purpose.** Figure 1: side-by-side methods-conceptual figure on the Ohio exemplar parcel.
 - **Inputs.** Ohio exemplar parcel (M-FIND v1.1 obs_id `2n60pgp73g`, Darke County, 78.8 ac). Its boundary is the open OGRIP Ohio Statewide Parcels record in `data/exemplar_parcel/`, so no licensed geometry is needed. Also three reV solar composite rasters and NLCD 2021 land cover from the MRLC WMS (network access on first run). Per-class NLCD acres and usable areas are the pipeline values (release v1.0); the reV values are re-derived from the rasters and asserted.
 - **Checks.** The figure is drawn at its printed size (6.5 in). The script exits non-zero if any font is below 7 pt, any label overlaps another or leaves the figure, or any table label leaves its cell.
-- **Outputs.** `figures/fig3_conceptual_ohio.png` and `.pdf` (the downloaded NLCD WMS tile is cached in `intermediate/fig1_conceptual/`; set `FIG1_REFRESH=1` to fetch it again). The file name keeps its earlier `fig3` prefix because the manuscript source includes it under that name.
+- **Outputs.** `figures/fig1_conceptual_ohio.png` and `.pdf` (the downloaded NLCD WMS tile is cached in `intermediate/fig1_conceptual/`; set `FIG1_REFRESH=1` to fetch it again).
 - **Run.** `pixi run fig1-conceptual`.
 
 ### `render_vegalite.py`
-- **Purpose.** Renders Figures 2 and 3 from their Vega-Lite specs (`figures/fig_headline_usable_area.vl.json`, `figures/fig_bins.vl.json`) to vector PDF or PNG. Local CSV data referenced by the spec are inlined before rendering.
+- **Purpose.** Renders Figures 2 and 3 from their Vega-Lite specs (`figures/fig2_headline_usable_area.vl.json`, `figures/fig3_bins.vl.json`) to vector PDF or PNG. Local CSV data referenced by the spec are inlined before rendering.
 - **Inputs.** A spec plus the tracked CSV in `figures/data/` it points to.
 - **Run.** vl-convert is not part of the pixi environment; use `uv run --with vl-convert-python python scripts/render_vegalite.py SPEC OUT` (tested with vl-convert-python 1.9.0). See `docs/FIGURE_TABLE_MAP.md`.
 

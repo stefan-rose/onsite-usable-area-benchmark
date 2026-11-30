@@ -1,16 +1,16 @@
-"""Build Fig 1 / Fig 2 source CSVs for the manuscript on the 90 m wind grid.
+"""Build Fig 2 / Fig 3 source CSVs for the manuscript on the 90 m wind grid.
 
 Inputs
   outputs/wind_turbine_bins.csv     (script 12)  reV wind by turbine/scenario/bin
   outputs/wind_turbine_totals.csv   (script 12)  reV wind national totals
-  PUBLISHED_FIG2 (argv[1])          published Fig 2 CSV (2026-07-31); solar and
+  PUBLISHED_FIG2 (argv[1])          published size-bin CSV (2026-07-31); solar and
                                     NLCD rows are carried through unchanged
 
 Outputs
-  outputs/fig2_bins_grid90.csv      Fig 2 data: solar + NLCD unchanged; reV wind
+  outputs/fig3_bins_grid90.csv      Fig 3 data: solar + NLCD unchanged; reV wind
                                     replaced by the shared 90 m Open and the
                                     115/170 (90 m grid) and 80/77 Ref/Limited rows
-  outputs/fig1_totals_grid90.csv    Fig 1 data (national totals, M ac)
+  outputs/fig2_totals_grid90.csv    Fig 2 data (national totals, M ac)
 Tracked copies of both figure CSVs: figures/data/fig_bins.csv, figures/data/fig_headline_totals.csv
 
 Checks (exit non-zero on failure)
@@ -90,12 +90,12 @@ def main() -> None:
         print(f"  {label:26s} bins={s/1e6:.4f}  totals={t/1e6:.4f}  table={e}")
         rows.append((label, t / 1e6))
 
-    fig2.to_csv(OUT / "fig2_bins_grid90.csv", index=False)
+    fig2.to_csv(OUT / "fig3_bins_grid90.csv", index=False)
     FIGDATA.mkdir(parents=True, exist_ok=True)
     fig2.to_csv(FIGDATA / "fig_bins.csv", index=False)  # tracked copy
     f1 = (fig2.groupby(["technology", "scenario"], sort=False).usable_ac.sum() / 1e6).round(4).reset_index()
     f1.columns = ["technology", "scenario", "usable_Mac"]
-    f1.to_csv(OUT / "fig1_totals_grid90.csv", index=False)
+    f1.to_csv(OUT / "fig2_totals_grid90.csv", index=False)
     f1.to_csv(FIGDATA / "fig_headline_totals.csv", index=False)  # tracked copy
     print(f1.to_string(index=False))
 

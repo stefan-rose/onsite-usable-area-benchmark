@@ -9,11 +9,8 @@ Run from repo root under pixi:
     pixi run fig1-conceptual
 
 Outputs (written to the FIGURES directory from config.toml):
-    fig3_conceptual_ohio.png
-    fig3_conceptual_ohio.pdf
-(The output file name keeps its earlier "fig3" prefix because the
-manuscript source includes it under that name. It appears as Figure 1
-in the compiled paper.)
+    fig1_conceptual_ohio.png
+    fig1_conceptual_ohio.pdf
 
 The figure is drawn at its printed size (6.5 in, the manuscript text
 width), so the font sizes below are the sizes on the page. The script
@@ -56,7 +53,7 @@ _REPO = _Path(__file__).resolve().parents[1]
 _sys.path.insert(0, str(_REPO / "scripts"))
 from _config import FIGURES, INTERMEDIATE, REV_SOLAR  # noqa: E402
 
-OUT = FIGURES / "fig3_conceptual_ohio.png"
+OUT = FIGURES / "fig1_conceptual_ohio.png"
 EXEMPLAR_OBS_ID = "2n60pgp73g"
 PARCEL_GEOJSON = _REPO / "data" / "exemplar_parcel" / "ogrip_39037_F27230906010110101.geojson"
 CACHE = INTERMEDIATE / "fig1_conceptual"
