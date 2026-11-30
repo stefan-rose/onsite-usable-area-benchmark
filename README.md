@@ -81,7 +81,7 @@ All pipeline scripts load their input paths from a single `config.toml` at the r
 
 `config.toml` is gitignored, so your local paths never enter version control. The helpers read `config.example.toml` and merge `config.toml` over it. `IEDO_BASE` overrides `paths.base`. Standalone scripts under `scripts/data_download/` and `scripts/validation/` read `IEDO_BASE` directly.
 
-**Current caveat.** Scripts `00`–`11` still write their outputs under `<base>/Scripts/...` (for example `<base>/Scripts/method_comparison/outputs/`) rather than to the repo-local `outputs/` directory. This preserves the original inter-script dependency layout (each script reads the previous script's outputs from that same rooted location). Overriding `paths.base` propagates to all of those locations consistently. Scripts `12` and `13` already use the repo-local `outputs/` directory (`OUTPUTS` in `_config`), and script `13` also writes tracked copies of the figure data to `figures/data/`. A future refactor will migrate the remaining output tree into the repo.
+**Output locations.** Scripts `00`–`11` write their outputs under `<base>/Scripts/...` (for example `<base>/Scripts/method_comparison/outputs/`), and each reads the previous script's outputs from there. Scripts `12` and `14` read those outputs and write to the repo-local `outputs/` directory (`OUTPUTS` in `_config`). Script `13` reads from `outputs/` and also writes the tracked figure data to `figures/data/`. Setting `paths.base` (or `IEDO_BASE`) moves every `<base>` location together, so the chain stays consistent on any machine.
 
 ## Reproducibility notes
 
