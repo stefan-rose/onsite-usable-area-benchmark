@@ -3,8 +3,9 @@
 This page explains how the files in the Zenodo dataset release are produced
 from this repository, and how to check them.
 
-The release is *Parcel-level usable area for on-site solar and wind at U.S.
-manufacturing parcels: NLCD and reV benchmark* (v1.0),
+The release is *Usable Land Area for On-Site Solar and Wind at U.S.
+Manufacturing Parcels: Parcel-Level NLCD and reV Estimates* (v1.0, published
+2026-12-03),
 [doi:10.5281/zenodo.24354306](https://doi.org/10.5281/zenodo.24354306). It contains:
 
 | File | Content |

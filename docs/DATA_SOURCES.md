@@ -17,7 +17,7 @@ All spatial operations occur in EPSG:5070 (NAD83 / CONUS Albers Equal Area). Whe
 - **License:** See Zenodo record. Downstream redistribution is subject to the upstream terms of the LightBox and Land Records parcel fabrics from which M-FIND is derived.
 - **Fields consumed:** `PARCEL_LID`, parcel geometry, `SITE_STATE`, parcel area (m²), acres, size bin.
 
-M-FIND defines the parcel identifiers (`PARCEL_LID`) used throughout this pipeline. The underlying proprietary geometries are not redistributable; users with LightBox/Land Records licenses can regenerate exact per-parcel results, and users without licenses can reproduce aggregate results from the intermediate parquets shipped alongside a future Zenodo archive of this repository.
+M-FIND defines the parcel identifiers (`PARCEL_LID`) used throughout this pipeline. The underlying proprietary geometries are not redistributable; users with LightBox/Land Records licenses can regenerate exact per-parcel results, and users without licenses can check the paper's national and size-bin totals against the per-parcel Zenodo dataset release ([doi:10.5281/zenodo.24354306](https://doi.org/10.5281/zenodo.24354306)), keyed to M-FIND `obs_id`; see [`ZENODO_RELEASE.md`](ZENODO_RELEASE.md).
 
 ---
 
@@ -39,7 +39,9 @@ M-FIND defines the parcel identifiers (`PARCEL_LID`) used throughout this pipeli
 | Limited | `composite_exclusions_limited.tif` | `lbw_limited_exclusions_<hh>hh_<rd>rd.tif` for 115/170, 80/77 |
 | Parcel-fabric (revPJ) | `conus_percent_inclusion_all_parcels_fy26.tif` (FY26 release) | *not produced* |
 
-**Wind public release:** all eight 90 m wind rasters are on OEDI, submission 11697: Ramos, D., and NLR Geospatial Data Science (2026), *CONUS Land-based Wind Composite Siting Exclusion TIFFs 2024: reV Open, Reference, and Limited Siting Scenarios*, <https://data.openei.org/submissions/11697>. Single-band float32, 90 m, ESRI:102008, nodata 255. The OEDI files have the same pixels, grid and nodata as the files named in `config.example.toml` (all eight compared on 2026-11-18); only the descriptive metadata tags differ. Download them and point the `[inputs.rev_wind*]` paths in `config.toml` at them.
+**Solar public release:** the solar Open, Reference and Limited composites are distributed with OEDI submission 8319: Geospatial Data Science, NREL (2025), *United States Utility-Scale PV Supply Curves 2024*, <https://data.openei.org/submissions/8319>. NLR is adding the 90 m files used by the pipeline (`composite_exclusions_{open,reference,limited}.tif`) to that submission. As of 2026-12-03 it still holds the earlier ~92.1 m files (`solar_{open,reference,limited}_access_percent_included.tif`, last modified 2025-01-23). Run against the 305,123 parcels, those files give national totals of 0.9966 (Open), 0.9970 (Reference) and 0.9922 (Limited) times the paper's values, with parcel-level Pearson r = 0.9999 (comparison run 2026-11-09). Until the 90 m files are posted, results from the ~92.1 m files will match the paper's totals to within 0.8% but will not match per parcel.
+
+**Wind public release:** all eight 90 m wind rasters are on OEDI, submission 11697: Ramos, D., and NLR Geospatial Data Science (2026), *CONUS Land-based Wind Composite Siting Exclusion TIFFs 2024 - reV Open, Reference, and Limited Siting Scenarios*, <https://data.openei.org/submissions/11697>. Single-band float32, 90 m, ESRI:102008, nodata 255. The OEDI files have the same pixels, grid and nodata as the files named in `config.example.toml` (all eight compared on 2026-11-18); only the descriptive metadata tags differ. Download them and point the `[inputs.rev_wind*]` paths in `config.toml` at them.
 
 ---
 

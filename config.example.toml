@@ -69,6 +69,10 @@ working_gpkg = "Scripts/applied_energy_paper/intermediate/parcels_conus_2026_04_
 open      = "Data/reV Exclusions/solar/composite_exclusions_open.tif"
 reference = "Data/reV Exclusions/solar/composite_exclusions_reference.tif"
 limited   = "Data/reV Exclusions/solar/composite_exclusions_limited.tif"
+# Public source: OEDI submission 8319 (https://data.openei.org/submissions/8319).
+# NLR is adding these 90 m files there; as of 2026-12-03 it still holds the
+# earlier ~92.1 m solar_<scenario>_access_percent_included.tif files, which
+# match the paper's totals to within 0.8% but not per parcel. See docs/DATA_SOURCES.md.
 # revPJ variant (parcel-fabric joined; solar only, diagnostic):
 # FY26 release (md5 992fb9e81d9a5fffca67247e09fc3eef); no NoData tag, 0 = fully excluded.
 parcel_joined = "Data/reV Exclusions/solar/conus_percent_inclusion_all_parcels_fy26.tif"
