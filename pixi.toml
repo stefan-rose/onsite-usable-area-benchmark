@@ -1,6 +1,6 @@
 [workspace]
 name = "onsite-usable-area-benchmark"
-version = "0.1.0"
+version = "1.0.0"
 description = "Analysis pipeline for the onsite usable-area benchmarking paper (NLCD vs reV method comparison at U.S. manufacturing parcels)."
 authors = ["Stefan Rose <stefan.rose@pnnl.gov>", "Dakota Ramos <dakota.ramos@nlr.gov>"]
 channels = ["conda-forge"]
